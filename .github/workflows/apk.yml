@@ -1,0 +1,68 @@
+name: APK yap
+on: workflow_dispatch
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Android projesini oluştur
+        run: |
+          export HOST="${GITHUB_REPOSITORY_OWNER,,}.github.io"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          if [ "${REPO,,}" = "$HOST" ]; then URL="https://$HOST/"; else URL="https://$HOST/$REPO/"; fi
+          mkdir -p twa/app/src/main/res/drawable twa/app/src/main/res/values
+          cp icon-512.png twa/app/src/main/res/drawable/icon.png
+          cd twa
+          cat > settings.gradle <<G
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          G
+          echo "android.useAndroidX=true" > gradle.properties
+          cat > app/build.gradle <<G
+          plugins { id 'com.android.application' version '8.7.3' }
+          android {
+            namespace 'app.irsaliye.kontrol'
+            compileSdk 35
+            defaultConfig { applicationId 'app.irsaliye.kontrol'; minSdk 23; targetSdk 35; versionCode $GITHUB_RUN_NUMBER; versionName '1.$GITHUB_RUN_NUMBER' }
+          }
+          dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }
+          G
+          cat > app/src/main/res/values/s.xml <<X
+          <resources><string name="assets">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://$HOST\"}}]</string></resources>
+          X
+          cat > app/src/main/AndroidManifest.xml <<X
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <application android:label="İrsaliye Kontrol" android:icon="@drawable/icon">
+              <meta-data android:name="asset_statements" android:resource="@string/assets"/>
+              <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity" android:exported="true">
+                <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="$URL"/>
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+                <intent-filter android:autoVerify="true">
+                  <action android:name="android.intent.action.VIEW"/>
+                  <category android:name="android.intent.category.DEFAULT"/>
+                  <category android:name="android.intent.category.BROWSABLE"/>
+                  <data android:scheme="https" android:host="$HOST"/>
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          X
+          echo "Uygulama adresi: $URL"
+      - name: APK derle
+        run: |
+          cd twa
+          gradle --no-daemon assembleDebug
+          mkdir ../cikti
+          cp app/build/outputs/apk/debug/app-debug.apk ../cikti/irsaliye.apk
+          SHA=$(keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | grep 'SHA256:' | awk '{print $2}')
+          echo "[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"android_app\",\"package_name\":\"app.irsaliye.kontrol\",\"sha256_cert_fingerprints\":[\"$SHA\"]}}]" > ../cikti/assetlinks.json
+      - uses: actions/upload-artifact@v4
+        with: { name: irsaliye-apk, path: cikti }
