@@ -68,6 +68,7 @@ jobs:
           import java.io.OutputStream;
           import java.util.*;
           import org.json.JSONObject;
+          import org.json.JSONArray;
 
           public class MainActivity extends Activity {
             static final String URL = "__URL__";
@@ -175,6 +176,17 @@ jobs:
               @JavascriptInterface public void speak(String text, float rate) {
                 tts.setSpeechRate(rate);
                 tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "u");
+              }
+              @JavascriptInterface public String voices() {
+                JSONArray a = new JSONArray();
+                try { for (Voice v : tts.getVoices()) if (v.getLocale().getLanguage().startsWith("tr")) a.put(v.getName()); } catch (Exception e) {}
+                return a.toString();
+              }
+              @JavascriptInterface public void speakWith(String text, float rate, float pitch, String voice) {
+                tts.setLanguage(new Locale("tr", "TR"));
+                try { for (Voice v : tts.getVoices()) if (v.getName().equals(voice)) tts.setVoice(v); } catch (Exception e) {}
+                tts.setPitch(pitch);
+                speak(text, rate);
               }
               @JavascriptInterface public void stopSpeak() { tts.stop(); }
               @JavascriptInterface public void save(String name, String data) {
