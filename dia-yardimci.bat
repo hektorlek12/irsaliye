@@ -57,35 +57,49 @@ function Sil($yol) { Invoke-RestMethod -Method Delete "$URL/storage/v1/object/pd
 # ---- TIKLAMA NOKTALARI ----
 function Nokta($n, $ad, $aciklama) {
   Write-Host "`n$aciklama" -ForegroundColor Cyan
-  Read-Host 'Hazır olunca Enter; sonra 8 saniye içinde DİA üzerinde fareyi oraya götürüp bekleyin'
+  $null = Read-Host 'Hazır olunca Enter; sonra 8 saniye içinde DİA üzerinde fareyi oraya götürüp bekleyin'
   for ($i = 8; $i -gt 0; $i--) { Write-Host -NoNewline "$i "; Start-Sleep 1 }
   $p = [System.Windows.Forms.Cursor]::Position; $n[$ad] = @($p.X, $p.Y); [console]::Beep(900, 200); Write-Host 'kaydedildi' -ForegroundColor Green
 }
-function Tanit {
-  $n = @{}
-  Nokta $n 'parca' '1) Stok listesinde PARÇA NO sütununun üstündeki arama kutusu'
-  Nokta $n 'kart' '2) KART KODU sütununun üstündeki arama kutusu'
-  Nokta $n 'satir1' '3) Listede 1. satırın Parça No hücresi'
-  Nokta $n 'satir2' '4) Listede 2. satırın Parça No hücresi'
-  Nokta $n 'diger' '5) Alttaki DİĞER düğmesi'
-  Nokta $n 'barkod' '6) Diğer menüsünü açın: BARKOD BAS'
-  Nokta $n 'miktar' '7) Uyarı penceresinde MİKTAR=1'
-  Nokta $n 'adet' '8) Etiket ekranında BASIM ADEDİ hücresi'
-  Nokta $n 'alan1' '9) ALAN 1 hücresi'
-  Nokta $n 'yazdir' '10) Alttaki YAZDIR düğmesi'
-  Nokta $n 'onay' '11) Yazıcı Ayarları penceresinde YAZDIR'
-  Nokta $n 'vazgec' '12) Etiket ekranında VAZGEÇ'
-  Nokta $n 'kapat' '13) Stok listesinde alttaki VAZGEÇ (sekmeyi kapatır)'
-  return $n
+$NOKTALAR = @(
+  @('parca', '1) Stok listesinde PARÇA NO sütununun üstündeki arama kutusu'),
+  @('kart', '2) KART KODU sütununun üstündeki arama kutusu'),
+  @('satir1', '3) Listede 1. satırın Parça No hücresi'),
+  @('satir2', '4) Listede 2. satırın Parça No hücresi'),
+  @('diger', '5) Alttaki DİĞER düğmesi'),
+  @('barkod', '6) Diğer menüsünü açın: BARKOD BAS'),
+  @('miktar', '7) Uyarı penceresinde MİKTAR=1'),
+  @('adet', '8) Etiket ekranında BASIM ADEDİ hücresi'),
+  @('alan1', '9) ALAN 1 hücresi'),
+  @('yazdir', '10) Alttaki YAZDIR düğmesi'),
+  @('onay', '11) Yazıcı Ayarları penceresinde YAZDIR'),
+  @('vazgec', '12) Etiket ekranında VAZGEÇ'),
+  @('vazgec2', '13) 12. adımdan sonra açılan ikinci barkod penceresinde VAZGEÇ')
+)
+function Eksik($n) { @(0..($NOKTALAR.Count - 1) | Where-Object { -not $n[$NOKTALAR[$_][0]] }) }
+function Tanit($n, $siralar) { foreach ($i in $siralar) { Nokta $n $NOKTALAR[$i][0] $NOKTALAR[$i][1] } }
+function AyarOku {
+  $a = Import-Clixml $cfg
+  # eski sürüm noktaları bir listenin içine kaydediyordu; asıl tabloyu çıkar
+  $t = @($a.n) | Where-Object { $_ -is [System.Collections.IDictionary] } | Select-Object -Last 1
+  $a.n = if ($t) { $t } else { @{} }
+  return $a
 }
 
 # ---- KURULUM (yalnızca bir kez) ----
 if (-not $PSCommandPath) {
   New-Item -ItemType Directory -Force $dir | Out-Null
   Write-Host 'İRSALİYE KONTROL - BARKOD YARDIMCISI KURULUMU' -ForegroundColor Cyan
-  $c = @{ mail = Read-Host 'Sitedeki e-posta adresiniz'; sifre = Read-Host 'Site şifreniz' -AsSecureString; dia = Read-Host 'DİA parolanız (boş bırakıp sitede de girebilirsiniz)' -AsSecureString; kilit = '' }
-  Write-Host "`nŞimdi tıklanacak yerleri göstereceksiniz. DİA'da stok listesi açık ve pencere büyütülmüş olsun." -ForegroundColor Yellow
-  $c.n = Tanit
+  $c = $null
+  if (Test-Path $cfg) {
+    if ((Read-Host 'Kayıtlı ayarlar var. Korumak için Enter, sıfırdan kurmak için s yazın') -ne 's') { $c = AyarOku }
+  }
+  if (-not $c) { $c = @{ mail = Read-Host 'Sitedeki e-posta adresiniz'; sifre = Read-Host 'Site şifreniz' -AsSecureString; dia = Read-Host 'DİA parolanız (boş bırakıp sitede de girebilirsiniz)' -AsSecureString; kilit = ''; n = @{} } }
+  $eksik = Eksik $c.n
+  if ($eksik.Count) {
+    Write-Host "`nŞimdi tıklanacak yerleri göstereceksiniz. DİA'da stok listesi açık ve pencere büyütülmüş olsun." -ForegroundColor Yellow
+    Tanit $c.n $eksik
+  }
   Write-Host 'Siteye bağlanılıyor...'
   try { Giris; Yukle "$($script:uid)/cihaz/$pc.json" @{ t = (Get-Date).ToString('o') }; Write-Host "BAĞLANDI. Bu bilgisayarın adı: $pc" -ForegroundColor Green }
   catch {
@@ -109,15 +123,19 @@ if (-not $PSCommandPath) {
 }
 
 if ($args -notcontains 'test') { $tek = New-Object Threading.Mutex($false, 'IrsaliyeDiaYardimci'); try { if (-not $tek.WaitOne(3000)) { return } } catch {} }
-$c = Import-Clixml $cfg
+$c = AyarOku
 
 # ---- DİA ----
 function Bul($desen) { foreach ($h in [W]::All()) { if ([W]::Title($h) -match $desen) { return $h } }; return $null }
 function One($h) { if ([W]::IsIconic($h)) { [void][W]::ShowWindow($h, 9) }
   [W]::keybd_event(0x12,0,0,0); [void][W]::SetForegroundWindow($h); [W]::keybd_event(0x12,0,2,0); Start-Sleep -Milliseconds 400 }
+$script:diaPid = 0
+# öndeki pencere DİA'ya mı ait: başlığından ya da aynı programdan olmasından anlaşılır
+function DiaOnde { $h = [W]::GetForegroundWindow()
+  ([W]::Title($h) -match 'D[İI]A|SCF2300|ETK1202|RPR4200|Uyar|Barkod') -or ($script:diaPid -and (Surec $h) -eq $script:diaPid) }
 function Tus($k, $kez = 1, $bekle = 250) {
   for ($i = 0; $i -lt $kez; $i++) {
-    if ((Baslik) -notmatch 'D[İI]A|SCF2300|ETK1202|RPR4200|Uyar') { throw "DİA önde değil, durduruldu" }
+    if (-not (DiaOnde)) { throw "DİA önde değil, durduruldu" }
     [System.Windows.Forms.SendKeys]::SendWait($k); Start-Sleep -Milliseconds $bekle
   }
 }
@@ -125,7 +143,7 @@ function Yapistir($m) { [System.Windows.Forms.Clipboard]::SetText([string]$m); T
 # Kilit penceresi: parola kutusu olan ya da ekran kodu ([SCF2300] gibi) taşımayan DİA penceresi
 function Surec($h) { $p = 0; [void][W]::GetWindowThreadProcessId($h, [ref]$p); $p }
 function DiaPencere { foreach ($h in [W]::All()) { if ([W]::Title($h) -match 'D[İI]A') {
-  if ((Get-Process -Id (Surec $h)).ProcessName -notmatch 'chrome|msedge|firefox|explorer|powershell|notepad') { return $h } } }; return $null }
+  if ((Get-Process -Id (Surec $h)).ProcessName -notmatch 'chrome|msedge|firefox|explorer|powershell|notepad|WindowsTerminal|OpenConsole|conhost') { return $h } } }; return $null }
 function ParolaKutusu($h) { try {
   $kosul = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::IsPasswordProperty, $true)
   [System.Windows.Automation.AutomationElement]::FromHandle($h).FindFirst([System.Windows.Automation.TreeScope]::Descendants, $kosul) } catch { $null } }
@@ -161,7 +179,7 @@ function ParolaKaydet($veri) {
   return "DİA parolası $pc bilgisayarına kaydedildi"
 }
 function Tikla($ad) {
-  if ((Baslik) -notmatch 'D[İI]A|SCF2300|ETK1202|RPR4200|Uyar') { throw "DİA önde değil, '$ad' tıklanmadı" }
+  if (-not (DiaOnde)) { throw "DİA önde değil, '$ad' tıklanmadı" }
   $p = $c.n[$ad]; if (-not $p) { throw "'$ad' noktası tanıtılmamış" }
   Write-Host "  tıklanıyor: $ad"
   [void][W]::SetCursorPos($p[0], $p[1]); Start-Sleep -Milliseconds 120; [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0); Start-Sleep -Milliseconds 700
@@ -173,12 +191,19 @@ function YaziVar($ad) {
   $g.Dispose(); $b.Dispose(); return $var
 }
 function Bekle($desen, $ad) { for ($i = 0; $i -lt 40; $i++) { if (Bul $desen) { Start-Sleep -Milliseconds 400; return }; Start-Sleep -Milliseconds 200 }; throw "$ad açılmadı" }
+# Ctrl+W: yalnızca bizim açtığımız stok listesi öndeyken
+function SekmeKapat {
+  for ($i = 0; $i -lt 25; $i++) { if ((Baslik) -match 'SCF2300') { Tus '^w' 1 700; return $true }; Start-Sleep -Milliseconds 200 }
+  return $false
+}
 function Bas($k) {
   if ($k.kod -notmatch '^[A-ZÇĞİÖŞÜ0-9 .\-/]{1,40}$' -or [int]$k.adet -lt 1 -or [int]$k.adet -gt 200) { throw 'Geçersiz komut' }
-  if (-not $c.n) { throw 'Noktalar tanıtılmamış, kurulumu tekrar çalıştırın' }
+  $eksik = Eksik $c.n
+  if ($eksik.Count) { throw "Tanıtılmamış nokta var: $(($eksik | ForEach-Object { $_ + 1 }) -join ', '). Kurulumu tekrar çalıştırın." }
   KilitAc
   # hangi ekran açık olursa olsun: yeni sekmede temiz bir stok listesi
   $d = DiaPencere; if (-not $d) { throw 'DİA açık değil' }
+  $script:diaPid = Surec $d
   One $d; [void][W]::ShowWindow($d, 3); Start-Sleep -Milliseconds 400
   Tus '^t' 1 900; Yapistir 'scf2300'; Start-Sleep -Milliseconds 600; Tus '{DOWN}' 3; Tus '{ENTER}' 1 2500
   $h = Bul 'SCF2300'; if (-not $h) { throw 'Stok listesi açılamadı. DİA da açık bir uyarı penceresi olabilir.' }
@@ -187,24 +212,36 @@ function Bas($k) {
   $diger = if ($kutu -eq 'kart') { 'parca' } else { 'kart' }
   Tikla $diger; Tus '^a'; Tus '{DEL}'          # öbür arama kutusunda eski yazı kalmasın
   Tikla $kutu; Tus '^a'; Yapistir $k.kod; Tus '{ENTER}' 1 2000
-  if (-not (YaziVar 'satir1')) { throw "$($k.kod) bulunamadı" }
-  if (YaziVar 'satir2') { throw "$($k.kod) için birden fazla sonuç var, basılmadı" }
+  if (-not (YaziVar 'satir1')) { [void](SekmeKapat); throw "$($k.kod) bulunamadı" }
+  if (YaziVar 'satir2') { [void](SekmeKapat); throw "$($k.kod) için birden fazla sonuç var, basılmadı" }
   Tikla 'satir1'; Tikla 'diger'; Tikla 'barkod'
   Bekle 'Uyar' 'Miktar penceresi'; Tikla 'miktar'; Bekle 'ETK1202' 'Etiket ekranı'
   Tikla 'adet'; Tus '^a'; Yapistir ([string]$k.adet); Tus '{TAB}'
   Tikla 'alan1'; Tus '^a'; Yapistir '1'; Tus '{TAB}'
-  if ($k.deneme) { return "Deneme tamam: $($k.kod), $($k.adet) adet hazır, yazdırılmadı" }
-  Tikla 'yazdir'; Bekle 'RPR4200' 'Yazıcı penceresi'; Tikla 'onay'; Start-Sleep 3; Tikla 'vazgec'
-  Start-Sleep -Milliseconds 800; Tikla 'kapat'          # açtığımız stok sekmesini kapat
-  return "$($k.kod), $($k.adet) adet basıldı"
+  if (-not $k.deneme) { Tikla 'yazdir'; Bekle 'RPR4200' 'Yazıcı penceresi'; Tikla 'onay'; Start-Sleep 3 }
+  $sonuc = if ($k.deneme) { "Deneme tamam: $($k.kod), yazdırılmadı" } else { "$($k.kod), $($k.adet) adet basıldı" }
+  # 12: etiket ekranı, 13: ikinci pencere, 14: Ctrl+W
+  try {
+    Tikla 'vazgec'; Start-Sleep -Milliseconds 800
+    Tikla 'vazgec2'; Start-Sleep -Milliseconds 800
+    if (-not (SekmeKapat)) { throw 'stok listesi öne gelmedi' }
+  } catch { $sonuc += ". Ama pencereler kapatılamadı: $($_.Exception.Message)" }
+  return $sonuc
 }
 
 # ---- TEST PENCERESİ (masaüstündeki kısayol): siteye gerek kalmadan dener ----
 if ($args -contains 'test') {
+  $eksik = Eksik $c.n
+  if ($eksik.Count) { Write-Host 'Eksik noktalar var, önce onları gösterin.' -ForegroundColor Yellow; Tanit $c.n $eksik; $c | Export-Clixml $cfg }
   while ($true) {
-    $kod = Read-Host "`nParça numarası (noktaları yeniden tanıtmak için n)"
+    $kod = Read-Host "`nParça numarası (tüm noktalar için n, tek nokta için n13 gibi, çıkmak için boş Enter)"
     if (-not $kod) { break }
-    if ($kod -eq 'n') { $c.n = Tanit; $c | Export-Clixml $cfg; continue }
+    if ($kod -match '^n(\d*)$') {
+      $no = [int]('0' + $Matches[1])
+      if ($no -gt $NOKTALAR.Count) { Write-Host "Nokta numarası 1 ile $($NOKTALAR.Count) arasında olmalı"; continue }
+      $secim = if ($no) { @($no - 1) } else { @(0..($NOKTALAR.Count - 1)) }
+      Tanit $c.n $secim; $c | Export-Clixml $cfg; continue
+    }
     $tur = if ($kod.Contains('-')) { 'stok' } else { 'parca' }
     try { Write-Host (Bas @{ kod = $kod.ToUpper(); adet = 1; tur = $tur; deneme = $true }) -ForegroundColor Green }
     catch { Write-Host "TAKILDI: $($_.Exception.Message)" -ForegroundColor Red }
@@ -224,7 +261,7 @@ while ($true) {
       $yol = "$klasor/$($f.name)"
       if ($temizle) { Sil $yol; continue }
       $k = Indir $yol; Sil $yol          # önce sil: aynı etiket iki kez basılmaz
-      try { $m = if ($k.tur -eq 'sifre') { ParolaKaydet $k.veri } else { Bas $k } } catch { $m = "Basılamadı: $($_.Exception.Message)" }
+      try { $c = AyarOku; $m = if ($k.tur -eq 'sifre') { ParolaKaydet $k.veri } else { Bas $k } } catch { $m = "Basılamadı: $($_.Exception.Message)" }
       Yukle "$($script:uid)/sonuc/$($k.id).json" @{ mesaj = $m }
       Add-Content (Join-Path $dir 'gunluk.txt') "$(Get-Date -Format s) $m" -Encoding UTF8
       $onceki = Get-Date
