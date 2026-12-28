@@ -238,7 +238,7 @@ function Bas($k) {
   Tikla 'satir1'; Tikla 'diger'; Tikla 'barkod'
   Bekle 'Uyar' 'Miktar penceresi'; Tikla 'miktar'; Bekle 'ETK1202' 'Etiket ekranı'
   # etiket tasarımı: küçük için K, büyük için B
-  Tikla 'tasarim'; Tus $(if ($k.boyut -eq 'buyuk') { 'b' } else { 'k' }) 1 300; Tus '{ENTER}' 1 700
+  Tikla 'tasarim' 2; Temizle; Tus $(if ($k.boyut -eq 'buyuk') { 'b' } else { 'k' }) 1 300; Tus '{ENTER}' 1 700
   Tikla 'adet' 2; Temizle; Yaz $k.adet; Tus '{TAB}'
   Tikla 'alan1' 2; Temizle; Yaz '1'; Tus '{TAB}'
   # yazıcı penceresi: boyuta göre yazıcıyı iki tıklamayla seç
