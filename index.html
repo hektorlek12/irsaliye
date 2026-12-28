@@ -67,7 +67,7 @@ dialog{width:min(420px,94vw);border:1px solid var(--line);border-radius:20px;bac
 <header><span class="logo">✓</span><b>İrsaliye Kontrol</b><span id="who"></span><button class="menu" id="bset" aria-label="Ayarlar">⚙️</button><button class="menu" id="bacc" aria-label="Hesabım">👤</button></header>
 <main>
 <button id="install" class="p" style="width:100%;margin-bottom:10px" hidden>📲 Uygulamayı yükle</button>
-<div id="auth" hidden><div class="logo big">✓</div><h1>Hoş geldiniz</h1><p>İrsaliyelerinizi tarayın, arayın, işaretleyin.<br><small>sürüm 6.6</small></p>
+<div id="auth" hidden><div class="logo big">✓</div><h1>Hoş geldiniz</h1><p>İrsaliyelerinizi tarayın, arayın, işaretleyin.<br><small>sürüm 6.9</small></p>
 <input id="em" type="email" autocomplete="email" placeholder="E-posta"><input id="pw" type="password" autocomplete="current-password" placeholder="Şifre (en az 6 karakter)">
 <button class="p" id="in">Giriş yap</button><button id="up">Hesap oluştur</button><button id="rs" class="link">Şifremi unuttum</button></div>
 <div id="app" hidden>
@@ -94,7 +94,7 @@ dialog{width:min(420px,94vw);border:1px solid var(--line);border-radius:20px;bac
 <div id="scan"><div id="sinfo"></div><video id="svid" playsinline muted autoplay></video>
 <div class="row"><button id="sdone" class="p g">Şimdi çek</button><button id="sclose" class="g">Kapat</button></div></div>
 <div id="vbar"><div id="vtxt"></div><button id="vstop">Kapat</button></div>
-<dialog id="dset"><h3>Ayarlar <small id="ver">sürüm 6.6</small></h3><label>Artı kutusu rengi<input type="color" id="s_color"></label><label>Sesli okuma<input type="checkbox" id="s_speak"></label><label>Sesli arama modu<select id="s_vmode"><option value="auto">Otomatik: söyleyince arar</option><option value="bul">“Bul” deyince arar</option></select></label><p><b>DİA barkod (Windows bilgisayar)</b></p><a href="dia-yardimci.bat" download="dia-yardimci.bat">⬇ DİA yardımcısını indir</a><label>Deneme modu (yazdırmadan)<input type="checkbox" id="s_diaTest"></label><p><b>DİA parolası (kilit açmak için)</b></p><label>Bilgisayar<select id="dpc" style="flex:1;min-width:0"></select></label><input id="dpw" type="password" autocomplete="new-password" placeholder="DİA parolası" style="width:100%"><button type="button" id="dpsend">Parolayı bu bilgisayara kaydet</button><label>Sesle DİA’da barkod bastır<input type="checkbox" id="s_dia"></label><p><b>Barkod basarken sesli söylenecekler</b></p><label>“Gönderildi” bilgisi<input type="checkbox" id="s_p_sent"></label><label>Basım sonucu<input type="checkbox" id="s_p_result"></label><label>Hatalar<input type="checkbox" id="s_p_err"></label><p><b>Sesli aramada söylenecekler</b></p><label>Parça numarası<input type="checkbox" id="s_r_code"></label><label>Parça adı<input type="checkbox" id="s_r_name"></label><label>Toplam adet<input type="checkbox" id="s_r_qty"></label><label>Kaç yerde olduğu<input type="checkbox" id="s_r_places"></label><label>Satırlardaki adetler<input type="checkbox" id="s_r_each"></label><label>Raf yeri<input type="checkbox" id="s_r_shelf"></label><label>İşaretli olduğu<input type="checkbox" id="s_r_mark"></label><label>Ses<select id="s_voice" style="min-width:0;flex:1"><option value="">Varsayılan Türkçe ses</option></select></label><label>Ses tonu (kalın – ince)<input type="range" id="s_pitch" min="0.6" max="1.6" step="0.1"></label><button type="button" id="vtest">🔊 Sesi dene</button><p><b>Barkod okutunca</b></p><label>Sesli cevap ver<input type="checkbox" id="s_b_on"></label><label>Parça numarası<input type="checkbox" id="s_b_code"></label><label>Parça adı<input type="checkbox" id="s_b_name"></label><label>Toplam adet<input type="checkbox" id="s_b_qty"></label><label>Kaç yerde olduğu<input type="checkbox" id="s_b_places"></label><label>Satırlardaki adetler<input type="checkbox" id="s_b_each"></label><label>Raf yeri<input type="checkbox" id="s_b_shelf"></label><label>İşaretli olduğu<input type="checkbox" id="s_b_mark"></label><p><b>Genel</b></p><label>Numarayı tek tek oku<input type="checkbox" id="s_spell"></label><label>Konuşma hızı<input type="range" id="s_rate" min="0.6" max="1.6" step="0.1"></label><label>Titreşim<input type="checkbox" id="s_vib"></label><label hidden>Siyah-beyaz<input type="checkbox" id="s_bw"></label><label>PDF açılış boyutu<select id="s_zoom"><option value="1">Ekrana sığdır</option><option value="1.7">Yakın</option><option value="2.6">Çok yakın</option></select></label><form method="dialog"><button class="p">Tamam</button></form></dialog>
+<dialog id="dset"><h3>Ayarlar <small id="ver">sürüm 6.9</small></h3><label>Artı kutusu rengi<input type="color" id="s_color"></label><label>Sesli okuma<input type="checkbox" id="s_speak"></label><label>Mikrofon güçlendirme (bilgisayar)<select id="s_mic"><option value="1">Kapalı</option><option value="2">Orta</option><option value="3">Yüksek</option><option value="5">Çok yüksek (kısık ses)</option></select></label><label>Sesli arama modu<select id="s_vmode"><option value="auto">Otomatik: söyleyince arar</option><option value="bul">“Bul” deyince arar</option></select></label><p><b>DİA barkod (Windows bilgisayar)</b></p><a href="dia-yardimci.bat" download="dia-yardimci.bat">⬇ DİA yardımcısını indir</a><label>Deneme modu (yazdırmadan)<input type="checkbox" id="s_diaTest"></label><p><b>DİA parolası (kilit açmak için)</b></p><label>Bilgisayar<select id="dpc" style="flex:1;min-width:0"></select></label><input id="dpw" type="password" autocomplete="new-password" placeholder="DİA parolası" style="width:100%"><button type="button" id="dpsend">Parolayı bu bilgisayara kaydet</button><label>Sesle DİA’da barkod bastır<input type="checkbox" id="s_dia"></label><p><b>Barkod basarken sesli söylenecekler</b></p><label>“Gönderildi” bilgisi<input type="checkbox" id="s_p_sent"></label><label>Basım sonucu<input type="checkbox" id="s_p_result"></label><label>Hatalar<input type="checkbox" id="s_p_err"></label><p><b>Sesli aramada söylenecekler</b></p><label>Parça numarası<input type="checkbox" id="s_r_code"></label><label>Parça adı<input type="checkbox" id="s_r_name"></label><label>Toplam adet<input type="checkbox" id="s_r_qty"></label><label>Kaç yerde olduğu<input type="checkbox" id="s_r_places"></label><label>Satırlardaki adetler<input type="checkbox" id="s_r_each"></label><label>Raf yeri<input type="checkbox" id="s_r_shelf"></label><label>İşaretli olduğu<input type="checkbox" id="s_r_mark"></label><label>Ses<select id="s_voice" style="min-width:0;flex:1"><option value="">Varsayılan Türkçe ses</option></select></label><label>Ses tonu (kalın – ince)<input type="range" id="s_pitch" min="0.6" max="1.6" step="0.1"></label><button type="button" id="vtest">🔊 Sesi dene</button><p><b>Barkod okutunca</b></p><label>Sesli cevap ver<input type="checkbox" id="s_b_on"></label><label>Parça numarası<input type="checkbox" id="s_b_code"></label><label>Parça adı<input type="checkbox" id="s_b_name"></label><label>Toplam adet<input type="checkbox" id="s_b_qty"></label><label>Kaç yerde olduğu<input type="checkbox" id="s_b_places"></label><label>Satırlardaki adetler<input type="checkbox" id="s_b_each"></label><label>Raf yeri<input type="checkbox" id="s_b_shelf"></label><label>İşaretli olduğu<input type="checkbox" id="s_b_mark"></label><p><b>Genel</b></p><label>Numarayı tek tek oku<input type="checkbox" id="s_spell"></label><label>Konuşma hızı<input type="range" id="s_rate" min="0.6" max="1.6" step="0.1"></label><label>Titreşim<input type="checkbox" id="s_vib"></label><label hidden>Siyah-beyaz<input type="checkbox" id="s_bw"></label><label>PDF açılış boyutu<select id="s_zoom"><option value="1">Ekrana sığdır</option><option value="1.7">Yakın</option><option value="2.6">Çok yakın</option></select></label><form method="dialog"><button class="p">Tamam</button></form></dialog>
 <dialog id="dacc"><h3>Hesabım</h3><p id="amail"></p><input id="np" type="password" autocomplete="new-password" placeholder="Yeni şifre" style="width:100%;margin-bottom:6px"><input id="np2" type="password" autocomplete="new-password" placeholder="Yeni şifre (tekrar)" style="width:100%"><button id="chp" class="p">Şifreyi değiştir</button><button id="out" hidden>Çıkış yap</button><form method="dialog"><button>Kapat</button></form></dialog>
 <dialog id="dbas"><h3>Barkod bas</h3><label>Bilgisayar<select id="pc" style="flex:1;min-width:0"></select></label><p id="pcinfo"></p><label>Etiket boyutu<select id="s_bsize"><option value="kucuk">Küçük barkod</option><option value="buyuk">Büyük barkod</option></select></label><label>Adet<input id="badet" type="number" inputmode="numeric" min="1" max="200" value="1" style="width:90px"></label>
 <p><b>Parça numarası</b></p><input id="bparca" placeholder="Parça numarası" style="width:100%"><button id="gparca" class="p">Parça numarasıyla bas</button>
@@ -112,7 +112,7 @@ dialog{width:min(420px,94vw);border:1px solid var(--line);border-radius:20px;bac
 <script id="apk">
 if(window.Android){let cur,utt;
  window.SpeechRecognition=window.webkitSpeechRecognition=class{start(){cur=this;Android.listen()}abort(){if(cur===this)cur=null;Android.stopListen();setTimeout(()=>this.onend?.())}};
- window.__sr=t=>{const r=cur;cur=null;r?.onresult?.({resultIndex:0,results:[Object.assign([{transcript:t}],{isFinal:true})]});r?.onend?.()};
+ window.__sr=t=>{const r=cur;cur=null;r?.onresult?.({resultIndex:0,results:[Object.assign([].concat(t).map(x=>({transcript:x})),{isFinal:true})]});r?.onend?.()};
  window.__srErr=e=>{const r=cur;cur=null;r?.onerror?.({error:e});r?.onend?.()};
  window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};
  Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak:u=>{utt=u;Android.speakWith?Android.speakWith(u.text,u.rate||1,u.pitch||1,u.voice?.name||''):Android.speak(u.text,u.rate||1)},getVoices:()=>Android.voices?JSON.parse(Android.voices()).map((name,i)=>({name,lang:'tr-TR',label:`Telefon sesi ${i+1}${/network/.test(name)?' (internetli)':''}`})):[],cancel:()=>{utt=null;Android.stopSpeak()}}});
@@ -140,7 +140,7 @@ const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const openPdf=b=>pdfjsLib.getDocument({data:b.slice(),isEvalSupported:false}).promise;
 
-const S={bsize:'kucuk',p_sent:false,p_result:false,p_err:true,diaTest:true,dia:false,vmode:'auto',b_on:true,b_code:true,b_name:false,b_qty:true,b_places:true,b_each:true,b_shelf:true,b_mark:true,voice:'',pitch:1,r_code:true,r_name:false,r_qty:true,r_places:true,r_each:true,r_shelf:true,r_mark:true,color:'#e11d48',speak:true,spell:true,rate:1,vib:true,bw:false,zoom:1.7};
+const S={mic:3,bsize:'kucuk',p_sent:false,p_result:false,p_err:true,diaTest:true,dia:false,vmode:'auto',b_on:true,b_code:true,b_name:false,b_qty:true,b_places:true,b_each:true,b_shelf:true,b_mark:true,voice:'',pitch:1,r_code:true,r_name:false,r_qty:true,r_places:true,r_each:true,r_shelf:true,r_mark:true,color:'#e11d48',speak:true,spell:true,rate:1,vib:true,bw:false,zoom:1.7};
 try{const o=JSON.parse(localStorage.getItem('irsaliye_ayar'))||{};for(const k in S)if(typeof S[k]==='number'){if(o[k]!==undefined&&!isNaN(+o[k]))S[k]=+o[k]}else if(typeof o[k]===typeof S[k])S[k]=o[k]}catch(e){}
 const apply=()=>{document.documentElement.style.setProperty('--mark',S.color);try{localStorage.setItem('irsaliye_ayar',JSON.stringify(S))}catch(e){}};apply();
 const buzz=n=>S.vib&&navigator.vibrate?.(n);
@@ -173,7 +173,7 @@ async function load(){
 }
 function setUser(u){
  $('auth').hidden=!!u;$('app').hidden=$('out').hidden=!u;$('who').textContent='';$('amail').textContent=u?u.email:'';document.body.classList.toggle('in',!!u);
- if((u?.id||null)===uid)return;uid=u?.id||null;docs=[];cache={};sel.clear();$('view').style.display='none';$('list').replaceChildren();quiet(load);quiet(loadShelves);quiet(pullSettings);
+ if((u?.id||null)===uid)return;uid=u?.id||null;docs=[];cache={};sel.clear();$('view').style.display='none';$('list').replaceChildren();quiet(load);quiet(loadShelves);quiet(pullSettings);if(uid)setTimeout(resumeListen,800);
 }
 sb.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>{setUser(ses?.user);
  if(ev==='PASSWORD_RECOVERY'){const v=prompt('Yeni şifreniz (en az 6 karakter)');v&&act(async()=>{await ok(sb.auth.updateUser({password:v}));say('Şifre değiştirildi')})}},0));
@@ -524,24 +524,43 @@ const vt=t=>$('vtxt').textContent=t;
 let fails=0,beat=0,lock,talkTimer;
 const awake=()=>navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});
 // bekçi: tanıma sessizce durur ya da takılırsa yeniden başlatır
-setInterval(()=>{if(!live||talking||document.hidden)return;if(!rec)return listen();
+setInterval(()=>{if(!live||talking||document.hidden&&mobile&&!window.Android)return;if(!rec)return listen();
  if(Date.now()-beat>20000){const old=rec;rec=null;old.onend=old.onresult=old.onerror=null;old.abort();listen()}},3000);
 document.addEventListener('visibilitychange',()=>{if(live&&!document.hidden){awake();listen()}});
-function listen(){if(rec||talking)return;rec=new SR();rec.lang='tr-TR';rec.continuous=live;
- rec.interimResults=true;const done=new Set();let wait;
- rec.onresult=e=>{beat=Date.now();fails=0;for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i],x=res[0].transcript;if(done.has(i))continue;clearTimeout(wait);
-   if(res.isFinal){done.add(i);heard(x)}else if(S.vmode==='auto'&&!(S.dia&&/adet|tane|barkod|bas/i.test(x))&&/\d{6,}/.test(x.replace(/(\d)[\s.\-]+(?=\d)/g,'$1'))){const mine=rec;wait=setTimeout(()=>{if(rec!==mine||talking)return;done.add(i);heard(x)},900)}}};
- beat=Date.now();rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='kod 9'){vOff();say('Mikrofon izni kapalı. Ayarlardan izin verip tekrar açın.',10000)}else if(e.error!=='no-speech'&&e.error!=='aborted'){fails++;}else{fails=0}};
- rec.onend=()=>{rec=null;if(live&&!talking)setTimeout(()=>live&&listen(),Math.min(250+fails*500,4000))};try{rec.start()}catch(e){rec=null}}
+// Bilgisayarda kısık sesi yükselterek tanımaya verir. Telefonda kullanılmaz (mikrofonu kilitleyebiliyor).
+let deafUntil=0;
+const mobile=!!window.Android||/Android|iPhone|iPad/i.test(navigator.userAgent);
+let boost,noBoost=false;
+async function boostOn(){boostOff();if(mobile||noBoost||+S.mic<=1)return;let stream,ctx;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:true,noiseSuppression:true,echoCancellation:true,channelCount:1}});
+  ctx=new AudioContext();await Promise.race([ctx.resume(),new Promise(o=>setTimeout(o,500))]);if(ctx.state!=='running')throw 0;
+  const low=ctx.createBiquadFilter(),gain=ctx.createGain(),comp=ctx.createDynamicsCompressor(),out=ctx.createMediaStreamDestination();
+  low.type='highpass';low.frequency.value=90;gain.gain.value=+S.mic;comp.threshold.value=-12;comp.ratio.value=12; // güçlendirir, patlamayı bastırır
+  ctx.createMediaStreamSource(stream).connect(low).connect(gain).connect(comp).connect(out);
+  boost={stream,ctx,track:out.stream.getAudioTracks()[0]}}
+ catch(e){stream?.getTracks().forEach(t=>t.stop());ctx?.close()}}
+function boostOff(){if(!boost)return;boost.stream.getTracks().forEach(t=>t.stop());boost.ctx.close();boost=null}
+function listen(){if(rec||talking&&mobile)return;rec=new SR();rec.lang='tr-TR';rec.continuous=live;
+ rec.interimResults=true;rec.maxAlternatives=5;const done=new Set();let wait;
+ rec.onresult=e=>{beat=Date.now();fails=0;for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i],x=res[0].transcript;if(done.has(i))continue;clearTimeout(wait);if(talking||Date.now()<deafUntil){done.add(i);continue}
+   if(res.isFinal){done.add(i);heard(pickAlt(Array.from(res,a=>a.transcript)))}else if(S.vmode==='auto'&&!(S.dia&&/adet|tane|barkod|etiket|bas|yazdır|çıkar/i.test(x))&&/\d{6,}/.test(x.replace(/(\d)[\s.\-]+(?=\d)/g,'$1'))){const mine=rec;wait=setTimeout(()=>{if(rec!==mine||talking)return;done.add(i);heard(x)},900)}}};
+ beat=Date.now();rec.onerror=e=>{if(boost&&(e.error==='audio-capture'||e.error==='language-not-supported')){noBoost=true;boostOff()}if((e.error==='not-allowed'||e.error==='kod 9')&&!document.hidden){vOff();say('Mikrofon izni kapalı. Ayarlardan izin verip tekrar açın.',10000)}else if(e.error!=='no-speech'&&e.error!=='aborted'){fails++;}else{fails=0}};
+ rec.onend=()=>{rec=null;if(live&&!(talking&&mobile))setTimeout(()=>live&&listen(),Math.min(fails*500,4000))};try{boost?rec.start(boost.track):rec.start()}catch(e){if(boost){noBoost=true;boostOff()}rec=null}}
 async function vOn(l){if(!SR)return say('Bu tarayıcı sesli aramayı desteklemiyor. Chrome ile açın.',8000);vOff();
- try{(await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(t=>t.stop())}catch(e){return say('Mikrofon izni yok. Adres çubuğundaki site ayarlarından Mikrofon’a izin verin.',10000)}live=l;if(l)awake();document.body.classList.add('voice');vt(S.vmode==='bul'?'Dinliyorum: numarayı söyleyip “bul” deyin':'Dinliyorum: parça numarasını söyleyin');listen()}
-function vOff(){clearTimeout(numWait);window.Android?.endListen?.();lock?.release().catch(()=>{});lock=null;clearTimeout(talkTimer);live=false;talking=false;buf='';rec?.abort();rec=null;speechSynthesis?.cancel();document.body.classList.remove('voice')}
+ try{(await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(t=>t.stop())}catch(e){return say('Mikrofon izni yok. Adres çubuğundaki site ayarlarından Mikrofon’a izin verin.',10000)}live=l;if(l){keepLive('1');awake();window.Android?.keepAlive?.(true)}document.body.classList.add('voice');vt(S.vmode==='bul'?'Dinliyorum: numarayı söyleyip “bul” deyin':'Dinliyorum: parça numarasını söyleyin');await boostOn();listen()}
+function keepLive(v){try{localStorage.setItem('irsaliye_live',v)}catch(e){}}
+async function resumeListen(){try{if(!SR||live||localStorage.getItem('irsaliye_live')!=='1')return;
+  const p=await navigator.permissions?.query({name:'microphone'}).catch(()=>null);if(p&&p.state!=='granted'&&!window.Android)return;
+  await vOn(true);
+  // ilk dokunuşta mikrofon güçlendirmeyi de devreye al
+  addEventListener('pointerdown',async()=>{if(live&&!boost){await boostOn();if(boost)rec?.abort()}},{once:true})}catch(e){}}
+function vOff(){boostOff();clearTimeout(numWait);window.Android?.keepAlive?.(false);window.Android?.endListen?.();lock?.release().catch(()=>{});lock=null;clearTimeout(talkTimer);live=false;talking=false;buf='';rec?.abort();rec=null;speechSynthesis?.cancel();document.body.classList.remove('voice')}
 let src='r_';
 const notFound=no=>[S[src+'code']?(S.spell?no.split('').join(' '):no):'','İrsaliyede yok',S[src+'shelf']&&shelves.get(canon(no))?'Raf '+shelves.get(canon(no)):''].filter(Boolean).join('. ');
 // barkoddan gelen cevap: kendi ayarlarıyla, kapalıysa sessiz
 function fromScan(fn){if(!S.b_on)return false;src='b_';try{fn()}finally{src='r_'}return true}
-function speak(t){t=t.replace(/\.+(\s|$)/g,',$1').replace(/[,\s]+$/,'');vt(t);if(!S.speak||!window.speechSynthesis)return;talking=true;rec?.abort();speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=+S.rate;u.pitch=+S.pitch;const voice=speechSynthesis.getVoices?.().find(v=>v.name===S.voice);if(voice)u.voice=voice;const done=()=>{clearTimeout(talkTimer);if(!talking)return;talking=false;if(live)setTimeout(listen,300)};u.onend=u.onerror=done;clearTimeout(talkTimer);talkTimer=setTimeout(done,4000+t.length*150);speechSynthesis.speak(u)}
+function speak(t){t=t.replace(/\.+(\s|$)/g,',$1').replace(/[,\s]+$/,'');vt(t);if(!S.speak||!window.speechSynthesis)return;talking=true;if(!live||mobile)rec?.abort();speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=+S.rate;u.pitch=+S.pitch;const voice=speechSynthesis.getVoices?.().find(v=>v.name===S.voice);if(voice)u.voice=voice;const done=()=>{clearTimeout(talkTimer);if(!talking)return;talking=false;deafUntil=Date.now()+700;if(live)setTimeout(listen,300)};u.onend=u.onerror=done;clearTimeout(talkTimer);talkTimer=setTimeout(done,4000+t.length*150);speechSynthesis.speak(u)}
 const qty=t=>{const m=[...t.matchAll(/([\d]+(?:[.,]\d+)?)\s*adet/gi)].pop();return m?parseFloat(m[1].replace(/\.(?=\d{3})/g,'').replace(',','.')):null};
 function present(noView){const f=hits[hi],k=`p${f.i}r${f.j}`,code=f.row.t.split(/[\s\-]+/).find(t=>squash(t).includes(squash(f.q)))||f.q,n=qty(f.row.t);
  noView===true||view([...new Set([f,...hits].map(o=>o.d))],f.q,f.i,f.j);
@@ -591,33 +610,50 @@ $('dpsend').onclick=()=>act(async()=>{const pc=$('dpc').value,pw=$('dpw').value;
 $('bbas').onclick=()=>{$('dbas').showModal();act(fillDevices)};
 for(const[tur,id]of[['parca','bparca'],['stok','bstok']])$('g'+tur).onclick=()=>act(async()=>{const kod=$(id).value;if(!kod.trim())return say('Numarayı yazın');$('dbas').close();await sendPrint(tur,kod,$('badet').value)});
 // "on iki tire yirmi sekiz elli iki" -> "12 - 28 52"
-function sayNumbers(t){const N={'sıfır':0,bir:1,iki:2,'üç':3,'dört':4,'beş':5,'altı':6,yedi:7,sekiz:8,dokuz:9,on:10,yirmi:20,otuz:30,'kırk':40,elli:50,'altmış':60,'yetmiş':70,seksen:80,doksan:90,'yüz':100};
+function sayNumbers(t){const N={'sıfır':0,bir:1,iki:2,'üç':3,'dört':4,'beş':5,'altı':6,yedi:7,sekiz:8,dokuz:9,on:10,yirmi:20,otuz:30,'kırk':40,elli:50,'altmış':60,'yetmiş':70,seksen:80,doksan:90,'yüz':100,bin:1000};
  const out=[];let cur=null;const end=()=>{if(cur!==null)out.push(cur);cur=null};
  for(const w of t.replace(/[-–—]/g,' - ').split(/\s+/).filter(Boolean)){
   if(!(w in N)){end();out.push(/^(tire|çizgi|eksi)$/.test(w)?'-':w);continue}
   const v=N[w];
-  if(v===100&&(cur===null||cur>0&&cur<10))cur=(cur??1)*100;
-  else if(cur>0&&v>0&&(cur%100===0&&v<100||cur>=10&&cur%10===0&&v<10))cur+=v;
+  const r=cur===null?0:cur%1000;
+  if(v===1000&&(cur===null||cur>0&&cur<1000))cur=(cur??1)*1000;
+  else if(v===100&&(cur===null||cur>0&&cur<10))cur=(cur??1)*100;
+  else if(v===100&&cur>=1000&&r<10)cur+=(r||1)*100-r;
+  else if(cur>0&&v>0&&(cur%1000===0&&v<1000||cur%100===0&&v<100||cur>=10&&cur%10===0&&v<10))cur+=v;
   else{end();cur=v}}
  end();return out.join(' ')}
-function printCmd(t){
- const boyut=/büyük/.test(t)?'buyuk':/küçük/.test(t)?'kucuk':S.bsize;
- let x=sayNumbers(t).replace(/(büyük|küçük)/g,' ').replace(/\s*(barkod|etiket|stok|kart|kodu|parça|numarası)\S*/g,'').replace(/\s*(bas|bastır|yazdır)$/,'');
- const m=x.match(/(\d+)\s*(adet|tane)/);if(m)x=x.replace(m[0],' ');
+// söylenen cümleden numara, adet ve boyutu kelimelerin sırasına bakmadan çıkarır
+const VERB=/(^|\s)(bas|basın|bastır|basar|basalım|basıver|yazdır|çıkar)(?=\s|$)/;
+function parsePrint(t){
+ const boyut=/büyük/.test(t)?'buyuk':/küçük|ufak/.test(t)?'kucuk':S.bsize;
+ let x=' '+sayNumbers(t.replace(/['’]/g,' ').replace(/(\d)(adet|tane)/g,'$1 $2'))+' ',adet=1;
+ x=x.replace(/(büyük|küçük|ufak)/g,' ');
+ const hasCode=y=>/\d{3,}|\d-\d/.test(y.replace(/(\d)[\s.]+(?=\d)/g,'$1')),U='(?:adet|adedi|tane|tanesi|kere|kez|defa)';
+ // "3 tane" / "3 barkod", yoksa "adet 3"
+ for(const re of[new RegExp(`\\s(\\d{1,3})\\s+${U}(?=\\s)`),/\s(\d{1,2})\s+(?=(?:barkod|etiket)\S*\s)/,new RegExp(`\\s${U}\\s+(\\d{1,3})(?=\\s)`)]){
+  const m=x.match(re);if(!m)continue;const rest=x.replace(m[0],' ');if(!hasCode(rest)&&!new RegExp(U).test(m[0]))continue;adet=+m[1];x=rest;break}
+ x=x.replace(/\s(barkod|etiket|stok|kart|kod|parça|numara|adet|adedi|tane|lütfen)\S*/g,' ').replace(new RegExp(VERB.source,'g'),' ');
  const said=x.replace(/\b([ey])\s+(?=\d)/g,'$1').replace(/\s*-\s*/g,'-').replace(/(\d)[\s.]+(?=\d)/g,'$1').match(/[ey]?\d+(-\d+)+|[ey]?\d{3,}[a-z0-9]*/);
- const code=said?said[0]:hits[hi]?.q||'';
- // tireli numara kart (stok) kodudur, tiresiz parça numarası
- const tur=code.includes('-')||/stok|kart/.test(t)?'stok':'parca';
+ const code=said?said[0]:'';
+ return{code,adet,boyut,tur:code.includes('-')||/stok|kart/.test(t)?'stok':'parca'}}
+const isPrint=t=>VERB.test(t)||/barkod|etiket/.test(t)&&!!parsePrint(t).code;
+// mikrofonun tahminlerinden irsaliyelerde gerçekten olan numarayı içereni seçer
+function pickAlt(list){if(list.length<2)return list[0];
+ const known=new Set();docs.forEach(d=>d.pages.forEach(p=>p.rows.forEach(row=>{const c=codeOf(row.t);if(c)known.add(canon(c))})));
+ return list.find(a=>{const c=parsePrint(a.toLocaleLowerCase('tr')).code;return c&&known.has(canon(c))})||list[0]}
+function printCmd(t){
+ const p=parsePrint(t),code=p.code||hits[hi]?.q||'';
  if(!code)return tell('Numarayı da söyleyin',S.p_err);
- act(()=>sendPrint(tur,code,m?+m[1]:1,boyut))}
+ const tur=p.code?p.tur:code.includes('-')||/stok|kart/.test(t)?'stok':'parca';
+ act(()=>sendPrint(tur,code,p.adet,p.boyut))}
 function heard(text){
  const t=text.toLocaleLowerCase('tr').replace(/[.!?]+$/,'').trim();
  if(/işaretle|adet doğru|^doğru$/.test(t)){if(!hits.length)return speak('Önce parça bulun');const list=/^bunu/.test(t)?[hits[hi]]:hits;
   for(const o of list){const k=`p${o.i}r${o.j}`;if(!o.d.checks[k])box(o.d,k).click()}buf='';return speak(list.length>1?list.length+' satır işaretlendi':'İşaretlendi')}
  if(t==='sonraki'&&hits.length){hi=(hi+1)%hits.length;return present()}
- if(S.dia&&/(^|\s)(bas|yazdır)$/.test(t))return printCmd(t);
- const cmd=/(^|\s)(bul|ara)$/.test(t),W={'sıfır':0,bir:1,iki:2,'üç':3,'dört':4,'beş':5,'altı':6,yedi:7,sekiz:8,dokuz:9};
- const d=t.replace(/(^|\s)(bul|ara)$/,'').trim().split(/\s+/).map(x=>x in W?W[x]:x).join(' ').replace(/\b([ey])\s+(?=\d)/g,'$1').replace(/(\d)[\s.\-]+(?=\d)/g,'$1');
+ if(S.dia&&isPrint(t))return printCmd(t);
+ const cmd=/(^|\s)(bul|ara)(?=\s|$)/.test(t),W={'sıfır':0,bir:1,iki:2,'üç':3,'dört':4,'beş':5,'altı':6,yedi:7,sekiz:8,dokuz:9};
+ const d=t.replace(/(^|\s)(bul|ara|parça|numarası|numara|stok|kodu|lütfen)(?=\s|$)/g,' ').trim().split(/\s+/).map(x=>x in W?W[x]:x).join(' ').replace(/\b([ey])\s+(?=\d)/g,'$1').replace(/(\d)[\s.\-]+(?=\d)/g,'$1');
  const num=/^[ey]?\d+([a-z]\d*)?$/.test(d)?d:''; // yalnızca numaradan oluşan konuşma
  if(!num&&!cmd)return;
  clearTimeout(numWait);if(Date.now()-bufAt>(S.vmode==='bul'?15000:4000))buf='';bufAt=Date.now();
@@ -634,7 +670,7 @@ function search(q){$('q').value=q;list();zoom=Math.max(1.7,+S.zoom);hi=0;
  if(kinds.size>1){$('view').style.display='none';return speak(`${kinds.size} farklı parça bulundu`)}
  hits=found.length?found:q.length>=5?find(q):[];
  hits.length?present():speak(q+' bulunamadı')}
-document.querySelectorAll('.vlive').forEach(b=>b.onclick=()=>vOn(true));document.querySelectorAll('.vone').forEach(b=>b.onclick=()=>vOn(false));$('vstop').onclick=vOff;
+document.querySelectorAll('.vlive').forEach(b=>b.onclick=()=>vOn(true));document.querySelectorAll('.vone').forEach(b=>b.onclick=()=>vOn(false));$('vstop').onclick=()=>{keepLive('0');vOff()};
 let pinch;const V=$('view'),mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2,Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)];
 V.addEventListener('touchstart',e=>{if(e.touches.length!==2||listMode)return;const[x,y,d]=mid(e.touches),b=$('pages').getBoundingClientRect();pinch={d,z:zoom,ax:(x-b.left)/b.width,ay:(y-b.top)/b.height}},{passive:true});
 V.addEventListener('touchmove',e=>{if(!pinch||e.touches.length!==2)return;e.preventDefault();const[x,y,d]=mid(e.touches);zoom=Math.min(4,Math.max(1,pinch.z*d/pinch.d));fit();
