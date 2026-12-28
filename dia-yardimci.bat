@@ -128,18 +128,22 @@ $c = AyarOku
 # ---- DİA ----
 function Bul($desen) { foreach ($h in [W]::All()) { if ([W]::Title($h) -match $desen) { return $h } }; return $null }
 function One($h) { if ([W]::IsIconic($h)) { [void][W]::ShowWindow($h, 9) }
-  [W]::keybd_event(0x12,0,0,0); [void][W]::SetForegroundWindow($h); [W]::keybd_event(0x12,0,2,0); Start-Sleep -Milliseconds 400 }
+  [W]::keybd_event(0x12,0,0,0); [void][W]::SetForegroundWindow($h); [W]::keybd_event(0x12,0,2,0); Start-Sleep -Milliseconds 150 }
 $script:diaPid = 0
+# HIZ AYARI: DİA yetişemezse 1.5 ya da 2 yapın (bütün beklemeler o kadar uzar)
+$YAVAS = 1.0
+function Uyu($ms) { Start-Sleep -Milliseconds ([int]($ms * $YAVAS)) }
 # öndeki pencere DİA'ya mı ait: başlığından ya da aynı programdan olmasından anlaşılır
 function DiaOnde { $h = [W]::GetForegroundWindow()
   ([W]::Title($h) -match 'D[İI]A|SCF2300|ETK1202|RPR4200|Uyar|Barkod') -or ($script:diaPid -and (Surec $h) -eq $script:diaPid) }
-function Tus($k, $kez = 1, $bekle = 250) {
+function Tus($k, $kez = 1, $bekle = 60) {
   for ($i = 0; $i -lt $kez; $i++) {
     if (-not (DiaOnde)) { throw "DİA önde değil, durduruldu" }
-    [System.Windows.Forms.SendKeys]::SendWait($k); Start-Sleep -Milliseconds $bekle
+    [System.Windows.Forms.SendKeys]::SendWait($k); Uyu $bekle
   }
 }
-function Yapistir($m) { [System.Windows.Forms.Clipboard]::SetText([string]$m); Tus '^v' }
+# yapıştırmak yerine klavyeden yazar (DİA kutuları yapıştırmayı almayabiliyor)
+function Yaz($m) { Tus ([regex]::Replace([string]$m, '[+^%~(){}\[\]]', '{$0}')) 1 120 }
 # Kilit penceresi: parola kutusu olan ya da ekran kodu ([SCF2300] gibi) taşımayan DİA penceresi
 function Surec($h) { $p = 0; [void][W]::GetWindowThreadProcessId($h, [ref]$p); $p }
 function DiaPencere { foreach ($h in [W]::All()) { if ([W]::Title($h) -match 'D[İI]A') {
@@ -178,11 +182,13 @@ function ParolaKaydet($veri) {
   $c.dia = Gizli ([Text.Encoding]::UTF8.GetString($rsa.Decrypt([Convert]::FromBase64String($veri), $true))); $c | Export-Clixml $cfg
   return "DİA parolası $pc bilgisayarına kaydedildi"
 }
-function Tikla($ad) {
+function Tikla($ad, $kez = 1) {
   if (-not (DiaOnde)) { throw "DİA önde değil, '$ad' tıklanmadı" }
   $p = $c.n[$ad]; if (-not $p) { throw "'$ad' noktası tanıtılmamış" }
   Write-Host "  tıklanıyor: $ad"
-  [void][W]::SetCursorPos($p[0], $p[1]); Start-Sleep -Milliseconds 120; [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0); Start-Sleep -Milliseconds 700
+  [void][W]::SetCursorPos($p[0], $p[1]); Uyu 40
+  for ($i = 0; $i -lt $kez; $i++) { [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0); Start-Sleep -Milliseconds 60 }
+  Uyu 200
 }
 function YaziVar($ad) {
   $p = $c.n[$ad]; $b = New-Object System.Drawing.Bitmap 120, 12; $g = [System.Drawing.Graphics]::FromImage($b)
@@ -190,10 +196,10 @@ function YaziVar($ad) {
   for ($y = 0; $y -lt 12; $y += 2) { for ($x = 0; $x -lt 120; $x += 3) { if ($b.GetPixel($x, $y).G -lt 160) { $var = $true } } }
   $g.Dispose(); $b.Dispose(); return $var
 }
-function Bekle($desen, $ad) { for ($i = 0; $i -lt 40; $i++) { if (Bul $desen) { Start-Sleep -Milliseconds 400; return }; Start-Sleep -Milliseconds 200 }; throw "$ad açılmadı" }
+function Bekle($desen, $ad) { for ($i = 0; $i -lt 100; $i++) { if (Bul $desen) { Uyu 250; return }; Start-Sleep -Milliseconds 100 }; throw "$ad açılmadı" }
 # Ctrl+W: yalnızca bizim açtığımız stok listesi öndeyken
 function SekmeKapat {
-  for ($i = 0; $i -lt 25; $i++) { if ((Baslik) -match 'SCF2300') { Tus '^w' 1 700; return $true }; Start-Sleep -Milliseconds 200 }
+  for ($i = 0; $i -lt 25; $i++) { if ((Baslik) -match 'SCF2300') { Tus '^w' 1 300; return $true }; Start-Sleep -Milliseconds 100 }
   return $false
 }
 function Bas($k) {
@@ -204,26 +210,30 @@ function Bas($k) {
   # hangi ekran açık olursa olsun: yeni sekmede temiz bir stok listesi
   $d = DiaPencere; if (-not $d) { throw 'DİA açık değil' }
   $script:diaPid = Surec $d
-  One $d; [void][W]::ShowWindow($d, 3); Start-Sleep -Milliseconds 400
-  Tus '^t' 1 900; Yapistir 'scf2300'; Start-Sleep -Milliseconds 600; Tus '{DOWN}' 3; Tus '{ENTER}' 1 2500
-  $h = Bul 'SCF2300'; if (-not $h) { throw 'Stok listesi açılamadı. DİA da açık bir uyarı penceresi olabilir.' }
-  [void][W]::ShowWindow($h, 3); Start-Sleep -Milliseconds 500
+  One $d; [void][W]::ShowWindow($d, 3); Uyu 150
+  Tus '^t' 1 500; Yaz 'scf2300'; Uyu 350; Tus '{DOWN}' 3; Tus '{ENTER}' 1 300
+  Bekle 'SCF2300' 'Stok listesi'
+  $h = Bul 'SCF2300'
+  [void][W]::ShowWindow($h, 3); Uyu 600
   $kutu = if ($k.tur -eq 'stok') { 'kart' } else { 'parca' }
   $diger = if ($kutu -eq 'kart') { 'parca' } else { 'kart' }
-  Tikla $diger; Tus '^a'; Tus '{DEL}'          # öbür arama kutusunda eski yazı kalmasın
-  Tikla $kutu; Tus '^a'; Yapistir $k.kod; Tus '{ENTER}' 1 2000
+  Tikla $diger 2; Tus '^a'; Tus '{DEL}'          # öbür arama kutusunda eski yazı kalmasın
+  Tikla $kutu 2; Tus '^a'; Yaz $k.kod; Tus '{ENTER}' 1 500
+  # süzme bitene kadar bekle: tek satır kalınca hemen devam eder (en çok 3 saniye)
+  for ($i = 0; $i -lt 25; $i++) { if ((YaziVar 'satir1') -and -not (YaziVar 'satir2')) { break }; Uyu 100 }
   if (-not (YaziVar 'satir1')) { [void](SekmeKapat); throw "$($k.kod) bulunamadı" }
   if (YaziVar 'satir2') { [void](SekmeKapat); throw "$($k.kod) için birden fazla sonuç var, basılmadı" }
   Tikla 'satir1'; Tikla 'diger'; Tikla 'barkod'
   Bekle 'Uyar' 'Miktar penceresi'; Tikla 'miktar'; Bekle 'ETK1202' 'Etiket ekranı'
-  Tikla 'adet'; Tus '^a'; Yapistir ([string]$k.adet); Tus '{TAB}'
-  Tikla 'alan1'; Tus '^a'; Yapistir '1'; Tus '{TAB}'
-  if (-not $k.deneme) { Tikla 'yazdir'; Bekle 'RPR4200' 'Yazıcı penceresi'; Tikla 'onay'; Start-Sleep 3 }
+  Tikla 'adet' 2; Tus '^a'; Yaz $k.adet; Tus '{TAB}'
+  Tikla 'alan1' 2; Tus '^a'; Yaz '1'; Tus '{TAB}'
+  if (-not $k.deneme) { Tikla 'yazdir'; Bekle 'RPR4200' 'Yazıcı penceresi'; Tikla 'onay'
+    for ($i = 0; $i -lt 100 -and (Bul 'RPR4200'); $i++) { Start-Sleep -Milliseconds 100 }; Uyu 500 }
   $sonuc = if ($k.deneme) { "Deneme tamam: $($k.kod), yazdırılmadı" } else { "$($k.kod), $($k.adet) adet basıldı" }
   # 12: etiket ekranı, 13: ikinci pencere, 14: Ctrl+W
   try {
-    Tikla 'vazgec'; Start-Sleep -Milliseconds 800
-    Tikla 'vazgec2'; Start-Sleep -Milliseconds 800
+    Tikla 'vazgec'; Uyu 300
+    Tikla 'vazgec2'; Uyu 300
     if (-not (SekmeKapat)) { throw 'stok listesi öne gelmedi' }
   } catch { $sonuc += ". Ama pencereler kapatılamadı: $($_.Exception.Message)" }
   return $sonuc
@@ -268,5 +278,5 @@ while ($true) {
     }
     $temizle = $false
   } catch { $script:jeton = $null; Add-Content (Join-Path $dir 'gunluk.txt') "$(Get-Date -Format s) HATA $($_.Exception.Message)" -Encoding UTF8; Start-Sleep 8 }
-  Start-Sleep 2
+  Start-Sleep -Milliseconds 700
 }
