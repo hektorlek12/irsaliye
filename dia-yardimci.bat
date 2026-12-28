@@ -75,6 +75,7 @@ function Tanit {
   Nokta $n 'yazdir' '10) Alttaki YAZDIR düğmesi'
   Nokta $n 'onay' '11) Yazıcı Ayarları penceresinde YAZDIR'
   Nokta $n 'vazgec' '12) Etiket ekranında VAZGEÇ'
+  Nokta $n 'kapat' '13) Stok listesinde alttaki VAZGEÇ (sekmeyi kapatır)'
   return $n
 }
 
@@ -176,12 +177,11 @@ function Bas($k) {
   if ($k.kod -notmatch '^[A-ZÇĞİÖŞÜ0-9 .\-/]{1,40}$' -or [int]$k.adet -lt 1 -or [int]$k.adet -gt 200) { throw 'Geçersiz komut' }
   if (-not $c.n) { throw 'Noktalar tanıtılmamış, kurulumu tekrar çalıştırın' }
   KilitAc
-  $h = Bul 'SCF2300'
-  if ($h) { One $h } else {
-    $d = DiaPencere; if (-not $d) { throw 'DİA açık değil' }
-    One $d; Tus '^t' 1 900; Yapistir 'scf2300'; Start-Sleep -Milliseconds 600; Tus '{DOWN}' 3; Tus '{ENTER}' 1 2500
-    $h = Bul 'SCF2300'; if (-not $h) { throw 'Stok listesi açılamadı' }
-  }
+  # hangi ekran açık olursa olsun: yeni sekmede temiz bir stok listesi
+  $d = DiaPencere; if (-not $d) { throw 'DİA açık değil' }
+  One $d; [void][W]::ShowWindow($d, 3); Start-Sleep -Milliseconds 400
+  Tus '^t' 1 900; Yapistir 'scf2300'; Start-Sleep -Milliseconds 600; Tus '{DOWN}' 3; Tus '{ENTER}' 1 2500
+  $h = Bul 'SCF2300'; if (-not $h) { throw 'Stok listesi açılamadı. DİA da açık bir uyarı penceresi olabilir.' }
   [void][W]::ShowWindow($h, 3); Start-Sleep -Milliseconds 500
   $kutu = if ($k.tur -eq 'stok') { 'kart' } else { 'parca' }
   $diger = if ($kutu -eq 'kart') { 'parca' } else { 'kart' }
@@ -195,6 +195,7 @@ function Bas($k) {
   Tikla 'alan1'; Tus '^a'; Yapistir '1'; Tus '{TAB}'
   if ($k.deneme) { return "Deneme tamam: $($k.kod), $($k.adet) adet hazır, yazdırılmadı" }
   Tikla 'yazdir'; Bekle 'RPR4200' 'Yazıcı penceresi'; Tikla 'onay'; Start-Sleep 3; Tikla 'vazgec'
+  Start-Sleep -Milliseconds 800; Tikla 'kapat'          # açtığımız stok sekmesini kapat
   return "$($k.kod), $($k.adet) adet basıldı"
 }
 
