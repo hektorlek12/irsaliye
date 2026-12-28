@@ -74,7 +74,12 @@ $NOKTALAR = @(
   @('yazdir', '10) Alttaki YAZDIR düğmesi'),
   @('onay', '11) Yazıcı Ayarları penceresinde YAZDIR'),
   @('vazgec', '12) Etiket ekranında VAZGEÇ'),
-  @('vazgec2', '13) 12. adımdan sonra açılan ikinci barkod penceresinde VAZGEÇ')
+  @('vazgec2', '13) 12. adımdan sonra açılan ikinci barkod penceresinde VAZGEÇ'),
+  @('tasarim', '14) Etiket ekranında ETİKET TASARIMI kutusu'),
+  @('kucuk1', '15) KÜÇÜK ETİKET: Yazıcı Ayarları penceresinde 1. tıklama (yazıcı adı kutusunun oku)'),
+  @('kucuk2', '16) KÜÇÜK ETİKET: 2. tıklama (açılan listede küçük etiket yazıcısı; liste açık olsun)'),
+  @('buyuk1', '17) BÜYÜK ETİKET: Yazıcı Ayarları penceresinde 1. tıklama (yazıcı adı kutusunun oku)'),
+  @('buyuk2', '18) BÜYÜK ETİKET: 2. tıklama (açılan listede büyük etiket yazıcısı; liste açık olsun)')
 )
 function Eksik($n) { @(0..($NOKTALAR.Count - 1) | Where-Object { -not $n[$NOKTALAR[$_][0]] }) }
 function Tanit($n, $siralar) { foreach ($i in $siralar) { Nokta $n $NOKTALAR[$i][0] $NOKTALAR[$i][1] } }
@@ -143,7 +148,12 @@ function Tus($k, $kez = 1, $bekle = 60) {
   }
 }
 # yapıştırmak yerine klavyeden yazar (DİA kutuları yapıştırmayı almayabiliyor)
-function Yaz($m) { Tus ([regex]::Replace([string]$m, '[+^%~(){}\[\]]', '{$0}')) 1 120 }
+# harfler tek tek gönderilir; hepsi birden gidince DİA sondakini kaçırabiliyor
+function Yaz($m) { foreach ($h in ([string]$m).ToCharArray()) { Tus ([regex]::Replace([string]$h, '[+^%~(){}\[\]]', '{$0}')) 1 50 }; Uyu 150 }
+# kutudaki eski yazıyı siler (DİA hücrelerinde Ctrl+A seçmiyor, yeni rakam eskisine ekleniyordu)
+function Temizle { Tus '{END}'; Tus '{BACKSPACE 40}' }
+# ekran arama kutusu (Ctrl+T) yapıştırmayı kabul ediyor
+function Yapistir($m) { [System.Windows.Forms.Clipboard]::SetText([string]$m); Tus '^v' }
 # Kilit penceresi: parola kutusu olan ya da ekran kodu ([SCF2300] gibi) taşımayan DİA penceresi
 function Surec($h) { $p = 0; [void][W]::GetWindowThreadProcessId($h, [ref]$p); $p }
 function DiaPencere { foreach ($h in [W]::All()) { if ([W]::Title($h) -match 'D[İI]A') {
@@ -204,6 +214,8 @@ function SekmeKapat {
 }
 function Bas($k) {
   if ($k.kod -notmatch '^[A-ZÇĞİÖŞÜ0-9 .\-/]{1,40}$' -or [int]$k.adet -lt 1 -or [int]$k.adet -gt 200) { throw 'Geçersiz komut' }
+  if ($k.boyut -ne 'kucuk' -and $k.boyut -ne 'buyuk') { throw 'Etiket boyutu gelmedi. Sitedeki index.html dosyasını güncelleyip sayfayı yenileyin.' }
+  $boyutAdi = if ($k.boyut -eq 'buyuk') { 'büyük' } else { 'küçük' }
   $eksik = Eksik $c.n
   if ($eksik.Count) { throw "Tanıtılmamış nokta var: $(($eksik | ForEach-Object { $_ + 1 }) -join ', '). Kurulumu tekrar çalıştırın." }
   KilitAc
@@ -211,25 +223,37 @@ function Bas($k) {
   $d = DiaPencere; if (-not $d) { throw 'DİA açık değil' }
   $script:diaPid = Surec $d
   One $d; [void][W]::ShowWindow($d, 3); Uyu 150
-  Tus '^t' 1 500; Yaz 'scf2300'; Uyu 350; Tus '{DOWN}' 3; Tus '{ENTER}' 1 300
+  Tus '^t' 1 900; Yapistir 'scf2300'; Uyu 700; Tus '{DOWN}' 3 250; Tus '{ENTER}' 1 300
   Bekle 'SCF2300' 'Stok listesi'
   $h = Bul 'SCF2300'
   [void][W]::ShowWindow($h, 3); Uyu 600
   $kutu = if ($k.tur -eq 'stok') { 'kart' } else { 'parca' }
   $diger = if ($kutu -eq 'kart') { 'parca' } else { 'kart' }
-  Tikla $diger 2; Tus '^a'; Tus '{DEL}'          # öbür arama kutusunda eski yazı kalmasın
-  Tikla $kutu 2; Tus '^a'; Yaz $k.kod; Tus '{ENTER}' 1 500
+  Tikla $diger 2; Temizle          # öbür arama kutusunda eski yazı kalmasın
+  Tikla $kutu 2; Temizle; Yaz $k.kod; Tus '{ENTER}' 1 500
   # süzme bitene kadar bekle: tek satır kalınca hemen devam eder (en çok 3 saniye)
   for ($i = 0; $i -lt 25; $i++) { if ((YaziVar 'satir1') -and -not (YaziVar 'satir2')) { break }; Uyu 100 }
   if (-not (YaziVar 'satir1')) { [void](SekmeKapat); throw "$($k.kod) bulunamadı" }
   if (YaziVar 'satir2') { [void](SekmeKapat); throw "$($k.kod) için birden fazla sonuç var, basılmadı" }
   Tikla 'satir1'; Tikla 'diger'; Tikla 'barkod'
   Bekle 'Uyar' 'Miktar penceresi'; Tikla 'miktar'; Bekle 'ETK1202' 'Etiket ekranı'
-  Tikla 'adet' 2; Tus '^a'; Yaz $k.adet; Tus '{TAB}'
-  Tikla 'alan1' 2; Tus '^a'; Yaz '1'; Tus '{TAB}'
-  if (-not $k.deneme) { Tikla 'yazdir'; Bekle 'RPR4200' 'Yazıcı penceresi'; Tikla 'onay'
-    for ($i = 0; $i -lt 100 -and (Bul 'RPR4200'); $i++) { Start-Sleep -Milliseconds 100 }; Uyu 500 }
-  $sonuc = if ($k.deneme) { "Deneme tamam: $($k.kod), yazdırılmadı" } else { "$($k.kod), $($k.adet) adet basıldı" }
+  # etiket tasarımı: küçük için K, büyük için B
+  Tikla 'tasarim'; Tus $(if ($k.boyut -eq 'buyuk') { 'b' } else { 'k' }) 1 300; Tus '{ENTER}' 1 700
+  Tikla 'adet' 2; Temizle; Yaz $k.adet; Tus '{TAB}'
+  Tikla 'alan1' 2; Temizle; Yaz '1'; Tus '{TAB}'
+  # yazıcı penceresi: boyuta göre yazıcıyı iki tıklamayla seç
+  Tikla 'yazdir'; Bekle 'RPR4200' 'Yazıcı penceresi'
+  Tikla "$($k.boyut)1"; Uyu 300; Tikla "$($k.boyut)2"; Uyu 400
+  if ($k.deneme) {
+    # deneme: yazdırmadan pencereyi kapat
+    Tus '{ESC}' 1 700
+    if ((Baslik) -match 'RPR4200') { Tus '%{F4}' 1 700 }
+    if (Bul 'RPR4200') { throw 'Deneme: yazıcı penceresi kapanmadı, elle kapatın' }
+  } else {
+    Tikla 'onay'
+    for ($i = 0; $i -lt 100 -and (Bul 'RPR4200'); $i++) { Start-Sleep -Milliseconds 100 }; Uyu 500
+  }
+  $sonuc = if ($k.deneme) { "Deneme tamam: $($k.kod), $boyutAdi etiket, yazdırılmadı" } else { "$($k.kod), $($k.adet) adet $boyutAdi etiket basıldı" }
   # 12: etiket ekranı, 13: ikinci pencere, 14: Ctrl+W
   try {
     Tikla 'vazgec'; Uyu 300
@@ -253,7 +277,8 @@ if ($args -contains 'test') {
       Tanit $c.n $secim; $c | Export-Clixml $cfg; continue
     }
     $tur = if ($kod.Contains('-')) { 'stok' } else { 'parca' }
-    try { Write-Host (Bas @{ kod = $kod.ToUpper(); adet = 1; tur = $tur; deneme = $true }) -ForegroundColor Green }
+    $boyut = if ((Read-Host 'Boyut: küçük için k, büyük için b') -eq 'b') { 'buyuk' } else { 'kucuk' }
+    try { Write-Host (Bas @{ kod = $kod.ToUpper(); adet = 1; tur = $tur; boyut = $boyut; deneme = $true }) -ForegroundColor Green }
     catch { Write-Host "TAKILDI: $($_.Exception.Message)" -ForegroundColor Red }
   }
   return

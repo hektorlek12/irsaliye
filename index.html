@@ -67,7 +67,7 @@ dialog{width:min(420px,94vw);border:1px solid var(--line);border-radius:20px;bac
 <header><span class="logo">✓</span><b>İrsaliye Kontrol</b><span id="who"></span><button class="menu" id="bset" aria-label="Ayarlar">⚙️</button><button class="menu" id="bacc" aria-label="Hesabım">👤</button></header>
 <main>
 <button id="install" class="p" style="width:100%;margin-bottom:10px" hidden>📲 Uygulamayı yükle</button>
-<div id="auth" hidden><div class="logo big">✓</div><h1>Hoş geldiniz</h1><p>İrsaliyelerinizi tarayın, arayın, işaretleyin.<br><small>sürüm 6.4</small></p>
+<div id="auth" hidden><div class="logo big">✓</div><h1>Hoş geldiniz</h1><p>İrsaliyelerinizi tarayın, arayın, işaretleyin.<br><small>sürüm 6.6</small></p>
 <input id="em" type="email" autocomplete="email" placeholder="E-posta"><input id="pw" type="password" autocomplete="current-password" placeholder="Şifre (en az 6 karakter)">
 <button class="p" id="in">Giriş yap</button><button id="up">Hesap oluştur</button><button id="rs" class="link">Şifremi unuttum</button></div>
 <div id="app" hidden>
@@ -94,9 +94,9 @@ dialog{width:min(420px,94vw);border:1px solid var(--line);border-radius:20px;bac
 <div id="scan"><div id="sinfo"></div><video id="svid" playsinline muted autoplay></video>
 <div class="row"><button id="sdone" class="p g">Şimdi çek</button><button id="sclose" class="g">Kapat</button></div></div>
 <div id="vbar"><div id="vtxt"></div><button id="vstop">Kapat</button></div>
-<dialog id="dset"><h3>Ayarlar <small id="ver">sürüm 6.4</small></h3><label>Artı kutusu rengi<input type="color" id="s_color"></label><label>Sesli okuma<input type="checkbox" id="s_speak"></label><label>Sesli arama modu<select id="s_vmode"><option value="auto">Otomatik: söyleyince arar</option><option value="bul">“Bul” deyince arar</option></select></label><p><b>DİA barkod (Windows bilgisayar)</b></p><a href="dia-yardimci.bat" download="dia-yardimci.bat">⬇ DİA yardımcısını indir</a><label>Deneme modu (yazdırmadan)<input type="checkbox" id="s_diaTest"></label><p><b>DİA parolası (kilit açmak için)</b></p><label>Bilgisayar<select id="dpc" style="flex:1;min-width:0"></select></label><input id="dpw" type="password" autocomplete="new-password" placeholder="DİA parolası" style="width:100%"><button type="button" id="dpsend">Parolayı bu bilgisayara kaydet</button><label>Sesle DİA’da barkod bastır<input type="checkbox" id="s_dia"></label><p><b>Sesli aramada söylenecekler</b></p><label>Parça numarası<input type="checkbox" id="s_r_code"></label><label>Parça adı<input type="checkbox" id="s_r_name"></label><label>Toplam adet<input type="checkbox" id="s_r_qty"></label><label>Kaç yerde olduğu<input type="checkbox" id="s_r_places"></label><label>Satırlardaki adetler<input type="checkbox" id="s_r_each"></label><label>Raf yeri<input type="checkbox" id="s_r_shelf"></label><label>İşaretli olduğu<input type="checkbox" id="s_r_mark"></label><label>Ses<select id="s_voice" style="min-width:0;flex:1"><option value="">Varsayılan Türkçe ses</option></select></label><label>Ses tonu (kalın – ince)<input type="range" id="s_pitch" min="0.6" max="1.6" step="0.1"></label><button type="button" id="vtest">🔊 Sesi dene</button><p><b>Barkod okutunca</b></p><label>Sesli cevap ver<input type="checkbox" id="s_b_on"></label><label>Parça numarası<input type="checkbox" id="s_b_code"></label><label>Parça adı<input type="checkbox" id="s_b_name"></label><label>Toplam adet<input type="checkbox" id="s_b_qty"></label><label>Kaç yerde olduğu<input type="checkbox" id="s_b_places"></label><label>Satırlardaki adetler<input type="checkbox" id="s_b_each"></label><label>Raf yeri<input type="checkbox" id="s_b_shelf"></label><label>İşaretli olduğu<input type="checkbox" id="s_b_mark"></label><p><b>Genel</b></p><label>Numarayı tek tek oku<input type="checkbox" id="s_spell"></label><label>Konuşma hızı<input type="range" id="s_rate" min="0.6" max="1.6" step="0.1"></label><label>Titreşim<input type="checkbox" id="s_vib"></label><label hidden>Siyah-beyaz<input type="checkbox" id="s_bw"></label><label>PDF açılış boyutu<select id="s_zoom"><option value="1">Ekrana sığdır</option><option value="1.7">Yakın</option><option value="2.6">Çok yakın</option></select></label><form method="dialog"><button class="p">Tamam</button></form></dialog>
+<dialog id="dset"><h3>Ayarlar <small id="ver">sürüm 6.6</small></h3><label>Artı kutusu rengi<input type="color" id="s_color"></label><label>Sesli okuma<input type="checkbox" id="s_speak"></label><label>Sesli arama modu<select id="s_vmode"><option value="auto">Otomatik: söyleyince arar</option><option value="bul">“Bul” deyince arar</option></select></label><p><b>DİA barkod (Windows bilgisayar)</b></p><a href="dia-yardimci.bat" download="dia-yardimci.bat">⬇ DİA yardımcısını indir</a><label>Deneme modu (yazdırmadan)<input type="checkbox" id="s_diaTest"></label><p><b>DİA parolası (kilit açmak için)</b></p><label>Bilgisayar<select id="dpc" style="flex:1;min-width:0"></select></label><input id="dpw" type="password" autocomplete="new-password" placeholder="DİA parolası" style="width:100%"><button type="button" id="dpsend">Parolayı bu bilgisayara kaydet</button><label>Sesle DİA’da barkod bastır<input type="checkbox" id="s_dia"></label><p><b>Barkod basarken sesli söylenecekler</b></p><label>“Gönderildi” bilgisi<input type="checkbox" id="s_p_sent"></label><label>Basım sonucu<input type="checkbox" id="s_p_result"></label><label>Hatalar<input type="checkbox" id="s_p_err"></label><p><b>Sesli aramada söylenecekler</b></p><label>Parça numarası<input type="checkbox" id="s_r_code"></label><label>Parça adı<input type="checkbox" id="s_r_name"></label><label>Toplam adet<input type="checkbox" id="s_r_qty"></label><label>Kaç yerde olduğu<input type="checkbox" id="s_r_places"></label><label>Satırlardaki adetler<input type="checkbox" id="s_r_each"></label><label>Raf yeri<input type="checkbox" id="s_r_shelf"></label><label>İşaretli olduğu<input type="checkbox" id="s_r_mark"></label><label>Ses<select id="s_voice" style="min-width:0;flex:1"><option value="">Varsayılan Türkçe ses</option></select></label><label>Ses tonu (kalın – ince)<input type="range" id="s_pitch" min="0.6" max="1.6" step="0.1"></label><button type="button" id="vtest">🔊 Sesi dene</button><p><b>Barkod okutunca</b></p><label>Sesli cevap ver<input type="checkbox" id="s_b_on"></label><label>Parça numarası<input type="checkbox" id="s_b_code"></label><label>Parça adı<input type="checkbox" id="s_b_name"></label><label>Toplam adet<input type="checkbox" id="s_b_qty"></label><label>Kaç yerde olduğu<input type="checkbox" id="s_b_places"></label><label>Satırlardaki adetler<input type="checkbox" id="s_b_each"></label><label>Raf yeri<input type="checkbox" id="s_b_shelf"></label><label>İşaretli olduğu<input type="checkbox" id="s_b_mark"></label><p><b>Genel</b></p><label>Numarayı tek tek oku<input type="checkbox" id="s_spell"></label><label>Konuşma hızı<input type="range" id="s_rate" min="0.6" max="1.6" step="0.1"></label><label>Titreşim<input type="checkbox" id="s_vib"></label><label hidden>Siyah-beyaz<input type="checkbox" id="s_bw"></label><label>PDF açılış boyutu<select id="s_zoom"><option value="1">Ekrana sığdır</option><option value="1.7">Yakın</option><option value="2.6">Çok yakın</option></select></label><form method="dialog"><button class="p">Tamam</button></form></dialog>
 <dialog id="dacc"><h3>Hesabım</h3><p id="amail"></p><input id="np" type="password" autocomplete="new-password" placeholder="Yeni şifre" style="width:100%;margin-bottom:6px"><input id="np2" type="password" autocomplete="new-password" placeholder="Yeni şifre (tekrar)" style="width:100%"><button id="chp" class="p">Şifreyi değiştir</button><button id="out" hidden>Çıkış yap</button><form method="dialog"><button>Kapat</button></form></dialog>
-<dialog id="dbas"><h3>Barkod bas</h3><label>Bilgisayar<select id="pc" style="flex:1;min-width:0"></select></label><p id="pcinfo"></p><label>Adet<input id="badet" type="number" inputmode="numeric" min="1" max="200" value="1" style="width:90px"></label>
+<dialog id="dbas"><h3>Barkod bas</h3><label>Bilgisayar<select id="pc" style="flex:1;min-width:0"></select></label><p id="pcinfo"></p><label>Etiket boyutu<select id="s_bsize"><option value="kucuk">Küçük barkod</option><option value="buyuk">Büyük barkod</option></select></label><label>Adet<input id="badet" type="number" inputmode="numeric" min="1" max="200" value="1" style="width:90px"></label>
 <p><b>Parça numarası</b></p><input id="bparca" placeholder="Parça numarası" style="width:100%"><button id="gparca" class="p">Parça numarasıyla bas</button>
 <p><b>Stok kodu</b></p><input id="bstok" placeholder="Stok kodu" style="width:100%"><button id="gstok" class="p">Stok koduyla bas</button><form method="dialog"><button>Kapat</button></form></dialog>
 <dialog id="drev"><h3>Okunanları kontrol edin</h3><input id="rno" placeholder="İrsaliye no" style="width:100%"><input id="rdate" placeholder="Tarih gg-aa-yyyy" style="width:100%"><textarea id="rrows" rows="12" style="width:100%;font-size:12px" wrap="off"></textarea><button id="rsave" class="p">Yazıyla yeni PDF kaydet</button><button id="rimg">Taranan görüntüyü kaydet</button><button id="rmore">Sonraki sayfayı tara</button><button id="rredo">Yeniden çek</button><form method="dialog"><button>Vazgeç</button></form></dialog>
@@ -140,7 +140,7 @@ const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const openPdf=b=>pdfjsLib.getDocument({data:b.slice(),isEvalSupported:false}).promise;
 
-const S={diaTest:true,dia:false,vmode:'auto',b_on:true,b_code:true,b_name:false,b_qty:true,b_places:true,b_each:true,b_shelf:true,b_mark:true,voice:'',pitch:1,r_code:true,r_name:false,r_qty:true,r_places:true,r_each:true,r_shelf:true,r_mark:true,color:'#e11d48',speak:true,spell:true,rate:1,vib:true,bw:false,zoom:1.7};
+const S={bsize:'kucuk',p_sent:false,p_result:false,p_err:true,diaTest:true,dia:false,vmode:'auto',b_on:true,b_code:true,b_name:false,b_qty:true,b_places:true,b_each:true,b_shelf:true,b_mark:true,voice:'',pitch:1,r_code:true,r_name:false,r_qty:true,r_places:true,r_each:true,r_shelf:true,r_mark:true,color:'#e11d48',speak:true,spell:true,rate:1,vib:true,bw:false,zoom:1.7};
 try{const o=JSON.parse(localStorage.getItem('irsaliye_ayar'))||{};for(const k in S)if(typeof S[k]==='number'){if(o[k]!==undefined&&!isNaN(+o[k]))S[k]=+o[k]}else if(typeof o[k]===typeof S[k])S[k]=o[k]}catch(e){}
 const apply=()=>{document.documentElement.style.setProperty('--mark',S.color);try{localStorage.setItem('irsaliye_ayar',JSON.stringify(S))}catch(e){}};apply();
 const buzz=n=>S.vib&&navigator.vibrate?.(n);
@@ -564,17 +564,20 @@ async function fillDevices(){const d=await devices(),sel=$('pc');sel.replaceChil
  if(d.some(x=>x.name===pcName()))sel.value=pcName();else if(d[0]){sel.value=d[0].name;sel.onchange()}
  $('pcinfo').textContent=d.length?'':'Henüz bilgisayar yok. Yardımcıyı bilgisayarda bir kez çalıştırın.'}
 $('pc').onchange=()=>{try{localStorage.setItem('irsaliye_pc',$('pc').value)}catch(e){}};
-async function sendPrint(tur,kod,adet){
- const pc=pcName();if(!pc){$('bbas').click();return speak('Önce bilgisayar seçin')}
+// ekranda her zaman yazar, sesli okuma yalnızca ayarda açıksa
+const tell=(m,on,ms)=>{if(on)speak(m);say(m,ms)};
+async function sendPrint(tur,kod,adet,boyut=S.bsize){
+ const bad=m=>tell(m,S.p_err);
+ const pc=pcName();if(!pc){$('bbas').click();return bad('Önce bilgisayar seçin')}
  kod=String(kod).trim().toLocaleUpperCase('tr');adet=+adet;
- if(!/^[A-ZÇĞİÖŞÜ0-9 .\-\/]{1,40}$/.test(kod))return speak('Numara geçersiz');
- if(!Number.isInteger(adet)||adet<1||adet>200)return speak('Adet 1 ile 200 arasında olmalı');
+ if(!/^[A-ZÇĞİÖŞÜ0-9 .\-\/]{1,40}$/.test(kod))return bad('Numara geçersiz');
+ if(!Number.isInteger(adet)||adet<1||adet>200)return bad('Adet 1 ile 200 arasında olmalı');
  const id=String(Date.now()),json=o=>new Blob([JSON.stringify(o)],{type:'application/json'}),opt={contentType:'application/json',cacheControl:'0'};
- await ok(files().upload(`${uid}/komut/${pc}/${id}.json`,json({id,tur,kod,adet,deneme:S.diaTest}),opt));
- speak(`${kod}, ${adet} adet ${pc} bilgisayarına gönderildi`);
+ await ok(files().upload(`${uid}/komut/${pc}/${id}.json`,json({id,tur,kod,adet,boyut,deneme:S.diaTest}),opt));
+ tell(`${kod}, ${adet} adet ${boyut==='buyuk'?'büyük':'küçük'} barkod gönderildi`,S.p_sent);
  for(let n=0;n<30;n++){await new Promise(o=>setTimeout(o,2000));const path=`${uid}/sonuc/${id}.json`,{data}=await files().download(path);
-  if(data){const r=JSON.parse(await data.text());files().remove([path]);say(r.mesaj,8000);return speak(r.mesaj)}}
- say(pc+' cevap vermedi. Bilgisayar açık mı?',8000)}
+  if(data){const r=JSON.parse(await data.text());files().remove([path]);return tell(r.mesaj,/^Basılamadı|kapatılamadı/.test(r.mesaj)?S.p_err:S.p_result,8000)}}
+ tell('Bilgisayar cevap vermedi. Açık mı?',S.p_err,8000)}
 // DİA parolası: yalnızca seçilen bilgisayarın açabileceği şekilde şifrelenip gönderilir
 async function askPc(pc,cmd){const id=String(Date.now());await ok(files().upload(`${uid}/komut/${pc}/${id}.json`,new Blob([JSON.stringify({id,...cmd})],{type:'application/json'}),{contentType:'application/json',cacheControl:'0'}));
  for(let n=0;n<30;n++){await new Promise(o=>setTimeout(o,2000));const path=`${uid}/sonuc/${id}.json`,{data}=await files().download(path);if(data){files().remove([path]);return JSON.parse(await data.text()).mesaj}}
@@ -598,14 +601,15 @@ function sayNumbers(t){const N={'sıfır':0,bir:1,iki:2,'üç':3,'dört':4,'beş
   else{end();cur=v}}
  end();return out.join(' ')}
 function printCmd(t){
- let x=sayNumbers(t).replace(/\s*(barkod|etiket|stok|kart|kodu|parça|numarası)\S*/g,'').replace(/\s*(bas|bastır|yazdır)$/,'');
+ const boyut=/büyük/.test(t)?'buyuk':/küçük/.test(t)?'kucuk':S.bsize;
+ let x=sayNumbers(t).replace(/(büyük|küçük)/g,' ').replace(/\s*(barkod|etiket|stok|kart|kodu|parça|numarası)\S*/g,'').replace(/\s*(bas|bastır|yazdır)$/,'');
  const m=x.match(/(\d+)\s*(adet|tane)/);if(m)x=x.replace(m[0],' ');
  const said=x.replace(/\b([ey])\s+(?=\d)/g,'$1').replace(/\s*-\s*/g,'-').replace(/(\d)[\s.]+(?=\d)/g,'$1').match(/[ey]?\d+(-\d+)+|[ey]?\d{3,}[a-z0-9]*/);
  const code=said?said[0]:hits[hi]?.q||'';
  // tireli numara kart (stok) kodudur, tiresiz parça numarası
  const tur=code.includes('-')||/stok|kart/.test(t)?'stok':'parca';
- if(!code)return speak('Numarayı da söyleyin');
- act(()=>sendPrint(tur,code,m?+m[1]:1))}
+ if(!code)return tell('Numarayı da söyleyin',S.p_err);
+ act(()=>sendPrint(tur,code,m?+m[1]:1,boyut))}
 function heard(text){
  const t=text.toLocaleLowerCase('tr').replace(/[.!?]+$/,'').trim();
  if(/işaretle|adet doğru|^doğru$/.test(t)){if(!hits.length)return speak('Önce parça bulun');const list=/^bunu/.test(t)?[hits[hi]]:hits;
